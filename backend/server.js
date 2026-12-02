@@ -19,7 +19,12 @@ app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/patients", require("./routes/patientRoutes"));
 
 app.get("/api/health", (_req, res) => {
-  res.json({ status: "ok" });
+  const db = connectDB.getDBStatus();
+  res.json({
+    status: "ok",
+    db: db.connected ? "connected" : "disconnected",
+    dbError: db.error,
+  });
 });
 
 app.get("/api/ai/status", (_req, res) => {
