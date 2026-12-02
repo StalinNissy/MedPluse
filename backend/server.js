@@ -18,6 +18,10 @@ app.use(express.json());
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/patients", require("./routes/patientRoutes"));
 
+app.get("/api/health", (_req, res) => {
+  res.json({ status: "ok" });
+});
+
 app.get("/api/ai/status", (_req, res) => {
   const provider = getActiveProvider();
   const instructions = getSetupInstructions();
@@ -50,7 +54,7 @@ app.use((req, res, next) => {
 });
 
 const PORT = process.env.PORT || 5001;
-const server = app.listen(PORT, () => {
+const server = app.listen(PORT, "0.0.0.0", () => {
   const provider = getActiveProvider();
   console.log(`Server running on port ${PORT}`);
   console.log(
